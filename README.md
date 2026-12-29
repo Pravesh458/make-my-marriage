@@ -1,0 +1,56 @@
+# Make My Marriage
+
+Make My Marriage is a planned collaborative web application for Indian wedding planning. It brings ceremonies, responsibilities, expenses, guest families, and photos into one workspace. The project is also a portfolio and learning exercise in designing, building, testing, and explaining a full-stack application. V1 uses English, INR, and Indian time conventions.
+
+## Planned V1 features
+
+- **Accounts and collaboration** — Email verification, sign-in, password recovery, and wedding membership with owner, co-admin, and organizer permissions.
+- **Wedding setup and dashboard** — Couple and wedding details, a countdown, and summaries of upcoming events, tasks, expenses, and attendance.
+- **Events and tasks** — A ceremony calendar with overlap checks, organizer invitations, task assignments, comments, shared statuses, and reminders.
+- **Expenses** — INR amounts, optional vendor contact details, due dates, and paid or unpaid tracking.
+- **Guest families, invitations, and RSVP** — Private family links, email or manual sharing, and per-event responses and headcounts under one wedding-wide RSVP deadline.
+- **Notifications, gallery, and settings** — In-app notices, guest email reminders, private photo albums with shareable gallery access, and controls to archive, reopen, or permanently delete a wedding.
+
+Guests will use links without an account. The owner will manage the optional co-admin, and organizers will help with assigned tasks and contribute photos within their permissions.
+
+## Technology and architecture
+
+| Area | Planned stack |
+| --- | --- |
+| Frontend | React, JavaScript, Vite, and Tailwind CSS |
+| Backend | Java 21 LTS, Spring Boot, and Maven Wrapper |
+| Data | Neon-managed PostgreSQL, Spring Data JPA with Hibernate, and Flyway |
+| Authentication | Spring Security and a short-lived JWT in an HttpOnly cookie backed by a revocable session |
+| Integrations | Brevo for transactional email and private Neon Object Storage, subject to availability and verification |
+| Version control | Git and GitHub |
+
+React will call a JSON API under `/api/v1`. Spring Boot will run as one application organized into feature modules. The backend will enforce permissions and business rules. A single database transaction can keep related changes, such as a task and its assignments, consistent. During local development, Vite will proxy API requests to Spring Boot. A combined Vercel deployment is proposed and will get a separate feasibility check after local connectivity works.
+
+## Repository layout
+
+```text
+make-my-marriage/
+  AGENTS.md    # Development workflow and engineering guidelines
+  README.md    # Project overview and roadmap
+  .gitignore   # Local and generated files to exclude from Git
+  docs/        # Product requirements, architecture, database, and API designs
+  frontend/    # React application, planned for Phase 2
+  backend/     # Spring Boot application, planned for Phase 3
+```
+
+Design references: [Product requirements](docs/Make_My_Marriage_PRD_V1_Revised.md), [system architecture](docs/Make_My_Marriage_Architecture_V1_2.md), [database design](docs/Make_My_Marriage_Database_Design_V1_1.md), and [API design](docs/Make_My_Marriage_API_Design_V1.md).
+
+## Development status and roadmap
+
+The repository contains the design documents and foundation files. Application scaffolding, feature implementation, and integration testing are planned work.
+
+| Phase | Deliverable |
+| --- | --- |
+| 0 · Complete | Inspect the project and local tools, review design gaps, and agree on the scaffolding plan. |
+| 1 · Complete | Establish repository instructions, this README, and Git ignore rules. |
+| 2 · Planned | Initialize the React and Vite application, then verify it starts and builds. Use Node.js 24 and `npm.cmd` on Windows. |
+| 3 · Planned | Select JDK 21, initialize Spring Boot with Maven Wrapper, and verify startup, build, and basic tests. |
+| 4 · Planned | Connect React to Spring Boot locally and test a small JSON response. |
+| Later · Planned | Separately verify deployment feasibility, then implement and test database, authentication, and V1 features in approved increments. |
+
+The original SQL migration, database verification script, and OpenAPI YAML will be added before the phases that need them. Development follows the phase and review workflow in [AGENTS.md](AGENTS.md).

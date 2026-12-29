@@ -1,0 +1,32 @@
+# Frontend dependencies, build output, and test artifacts
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+/frontend/playwright-report/
+/frontend/test-results/
+
+# Maven build output and compiled Java files
+/backend/target/
+*.class
+
+# Local environment values. Safe example files may be tracked.
+.env
+.env.*
+!.env.example
+!.env.*.example
+/backend/src/main/resources/application-local.properties
+/backend/src/main/resources/application-local.yml
+/backend/src/main/resources/application-local.yaml
+
+# Logs
+*.log
+logs/
+
+# Personal editor and operating system files
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
