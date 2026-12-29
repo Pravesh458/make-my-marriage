@@ -24,7 +24,7 @@ Guests will use links without an account. The owner will manage the optional co-
 | Integrations | Brevo for transactional email and private Neon Object Storage, subject to availability and verification |
 | Version control | Git and GitHub |
 
-React will call a JSON API under `/api/v1`. Spring Boot will run as one application organized into feature modules. The backend will enforce permissions and business rules. A single database transaction can keep related changes, such as a task and its assignments, consistent. During local development, Vite will proxy API requests to Spring Boot. A combined Vercel deployment is proposed and will get a separate feasibility check after local connectivity works.
+React calls a JSON API under `/api/v1`. Spring Boot runs as one application, with feature modules planned as the application grows. The backend will enforce permissions and business rules. A single database transaction can keep related changes, such as a task and its assignments, consistent. During local development, Vite forwards `/api` requests to Spring Boot. A combined Vercel deployment is proposed and will get a separate feasibility check.
 
 ## Repository layout
 
@@ -60,11 +60,32 @@ The wrapper downloads Maven 3.9.16 on first use and checks the archive against A
 
 The installed Temurin JDK was verified by running `java` and `javac`. The original JDK ZIP checksum remains unverified because the archive was deleted after extraction. During tests, Mockito reports a warning about dynamically loading its Java agent on Java 21. The startup test passes with this warning.
 
-From a second terminal, run `curl.exe -i http://localhost:8080/`. The scaffold returns `HTTP 404` at `/` because it has no application routes yet. Press `Ctrl+C` in the backend terminal to stop the server.
+Press `Ctrl+C` in the backend terminal to stop the server.
+
+## Check frontend-backend connectivity
+
+1. Make sure ports `8080` and `5173` are available. Start the backend in one terminal using the commands above. For development, you can also run `.\mvnw.cmd spring-boot:run` from `backend/` with JDK 21 selected.
+2. From the repository root in a second terminal, start Vite. Run `npm.cmd ci` from `frontend/` first if you have a fresh checkout.
+
+   ```powershell
+   cd frontend
+   npm.cmd run dev
+   ```
+
+3. Open `http://localhost:5173/`. The page checks the connection and should show **Connected to the backend.** To compare the direct and proxied requests, run the following from another terminal. Both should return HTTP `200` with `{"status":"ok"}`.
+
+   ```powershell
+   curl.exe -i http://localhost:8080/api/v1/connectivity
+   curl.exe -i http://localhost:5173/api/v1/connectivity
+   ```
+
+4. Stop Spring Boot with `Ctrl+C` and refresh the browser. It should show **Disconnected from the backend.** Start Spring Boot and refresh again to reconnect. Each check times out after five seconds. Stop Vite with `Ctrl+C` when done.
+
+The Vite development proxy preserves `/api/v1/connectivity` when forwarding it to Spring Boot. This is a local development check and does not verify production deployment compatibility. The endpoint is temporary and sits outside the approved business API contract.
 
 ## Development status and roadmap
 
-The React frontend displays a temporary verification screen. The Spring Boot 4.2.1 backend passes its startup test, builds a runnable JAR, and starts independently on port 8080 without database credentials. Frontend-backend integration and product features are planned work.
+The React frontend and Spring Boot 4.2.1 backend run locally and communicate through the Vite development proxy. The temporary screen shows the connection state. Spring Boot starts without database credentials, passes its startup and connectivity tests, and builds a runnable JAR. Deployment verification and product features are planned work.
 
 | Phase | Deliverable |
 | --- | --- |
@@ -72,7 +93,7 @@ The React frontend displays a temporary verification screen. The Spring Boot 4.2
 | 1 · Complete | Establish repository instructions, this README, and Git ignore rules. |
 | 2 · Complete | Initialize React and Vite and verify lint, build, and browser rendering. Use Node.js 24 and `npm.cmd` on Windows. |
 | 3 · Complete | Select JDK 21, initialize Spring Boot with Maven Wrapper, and verify the startup test, runnable JAR, and HTTP response on port 8080. |
-| 4 · Planned | Connect React to Spring Boot locally and test a small JSON response. |
+| 4 · Complete | Verify local connectivity directly, through Vite, and in the browser. |
 | Later · Planned | Separately verify deployment feasibility, then implement and test database, authentication, and V1 features in approved increments. |
 
 The original SQL migration, database verification script, and OpenAPI YAML will be added before the phases that need them. Development follows the phase and review workflow in [AGENTS.md](AGENTS.md).
