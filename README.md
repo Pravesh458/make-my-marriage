@@ -35,21 +35,43 @@ make-my-marriage/
   .gitignore   # Local and generated files to exclude from Git
   docs/        # Product requirements, architecture, database, and API designs
   frontend/    # React and Vite scaffold
-  backend/     # Spring Boot application, planned for Phase 3
+  backend/     # Spring Boot and Maven Wrapper scaffold
 ```
 
 Design references: [Product requirements](docs/Make_My_Marriage_PRD_V1_Revised.md), [system architecture](docs/Make_My_Marriage_Architecture_V1_2.md), [database design](docs/Make_My_Marriage_Database_Design_V1_1.md), and [API design](docs/Make_My_Marriage_API_Design_V1.md).
 
+## Run the backend on Windows
+
+In a PowerShell terminal, set `JAVA_HOME` to your JDK 21 installation. These commands select it for the current terminal. Run them again in a new terminal when needed.
+
+```powershell
+$env:JAVA_HOME = 'D:\jdk-21.0.13.1+2'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+java -version
+javac -version
+
+cd backend
+.\mvnw.cmd --version
+.\mvnw.cmd -B -ntp clean verify
+java -jar .\target\make-my-marriage-0.0.1-SNAPSHOT.jar
+```
+
+The wrapper downloads Maven 3.9.16 on first use and checks the archive against Apache's published SHA-512 checksum. The build runs the Spring startup test and packages the JAR in `backend/target/`.
+
+The installed Temurin JDK was verified by running `java` and `javac`. The original JDK ZIP checksum remains unverified because the archive was deleted after extraction. During tests, Mockito reports a warning about dynamically loading its Java agent on Java 21. The startup test passes with this warning.
+
+From a second terminal, run `curl.exe -i http://localhost:8080/`. The scaffold returns `HTTP 404` at `/` because it has no application routes yet. Press `Ctrl+C` in the backend terminal to stop the server.
+
 ## Development status and roadmap
 
-The repository contains the design documents, foundation files, and a standalone React frontend scaffold. The temporary screen verifies that the frontend runs. Backend scaffolding, integration, and product features are planned work.
+The React frontend displays a temporary verification screen. The Spring Boot 4.2.1 backend passes its startup test, builds a runnable JAR, and starts independently on port 8080 without database credentials. Frontend-backend integration and product features are planned work.
 
 | Phase | Deliverable |
 | --- | --- |
 | 0 · Complete | Inspect the project and local tools, review design gaps, and agree on the scaffolding plan. |
 | 1 · Complete | Establish repository instructions, this README, and Git ignore rules. |
 | 2 · Complete | Initialize React and Vite and verify lint, build, and browser rendering. Use Node.js 24 and `npm.cmd` on Windows. |
-| 3 · Planned | Select JDK 21, initialize Spring Boot with Maven Wrapper, and verify startup, build, and basic tests. |
+| 3 · Complete | Select JDK 21, initialize Spring Boot with Maven Wrapper, and verify the startup test, runnable JAR, and HTTP response on port 8080. |
 | 4 · Planned | Connect React to Spring Boot locally and test a small JSON response. |
 | Later · Planned | Separately verify deployment feasibility, then implement and test database, authentication, and V1 features in approved increments. |
 
