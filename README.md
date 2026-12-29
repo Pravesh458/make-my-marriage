@@ -34,7 +34,7 @@ make-my-marriage/
   README.md    # Project overview and roadmap
   .gitignore   # Local and generated files to exclude from Git
   docs/        # Product requirements, architecture, database, and API designs
-  frontend/    # React application, planned for Phase 2
+  frontend/    # React and Vite scaffold
   backend/     # Spring Boot application, planned for Phase 3
 ```
 
@@ -42,13 +42,13 @@ Design references: [Product requirements](docs/Make_My_Marriage_PRD_V1_Revised.m
 
 ## Development status and roadmap
 
-The repository contains the design documents and foundation files. Application scaffolding, feature implementation, and integration testing are planned work.
+The repository contains the design documents, foundation files, and a standalone React frontend scaffold. The temporary screen verifies that the frontend runs. Backend scaffolding, integration, and product features are planned work.
 
 | Phase | Deliverable |
 | --- | --- |
 | 0 · Complete | Inspect the project and local tools, review design gaps, and agree on the scaffolding plan. |
 | 1 · Complete | Establish repository instructions, this README, and Git ignore rules. |
-| 2 · Planned | Initialize the React and Vite application, then verify it starts and builds. Use Node.js 24 and `npm.cmd` on Windows. |
+| 2 · Complete | Initialize React and Vite and verify lint, build, and browser rendering. Use Node.js 24 and `npm.cmd` on Windows. |
 | 3 · Planned | Select JDK 21, initialize Spring Boot with Maven Wrapper, and verify startup, build, and basic tests. |
 | 4 · Planned | Connect React to Spring Boot locally and test a small JSON response. |
 | Later · Planned | Separately verify deployment feasibility, then implement and test database, authentication, and V1 features in approved increments. |
