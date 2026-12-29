@@ -33,6 +33,7 @@ make-my-marriage/
   AGENTS.md    # Development workflow and engineering guidelines
   README.md    # Project overview and roadmap
   .gitignore   # Local and generated files to exclude from Git
+  run-backend.cmd # Windows launcher for Spring Boot
   docs/        # Product requirements, architecture, database, and API designs
   frontend/    # React and Vite scaffold
   backend/     # Spring Boot and Maven Wrapper scaffold
@@ -42,10 +43,19 @@ Design references: [Product requirements](docs/Make_My_Marriage_PRD_V1_Revised.m
 
 ## Run the backend on Windows
 
-In a PowerShell terminal, set `JAVA_HOME` to your JDK 21 installation. These commands select it for the current terminal. Run them again in a new terminal when needed.
+From the repository root, create `.backend-java-home` once with your JDK 21 installation directory on the first line, without quotes or `bin`. Git ignores this file. In PowerShell, replace the example path with your own.
 
 ```powershell
-$env:JAVA_HOME = 'D:\jdk-21.0.13.1+2'
+'C:\path\to\jdk-21' | Set-Content -LiteralPath .backend-java-home -Encoding ascii
+.\run-backend.cmd
+```
+
+The launcher verifies that the JDK is Java 21 and uses it to start Spring Boot through Maven Wrapper. It uses an existing `JAVA_HOME` if the local file is absent. Press `Ctrl+C` to stop the server.
+
+To run the backend tests and package a JAR manually, select Java 21 in your current terminal first.
+
+```powershell
+$env:JAVA_HOME = Get-Content -LiteralPath .backend-java-home -TotalCount 1
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 java -version
 javac -version
@@ -60,11 +70,9 @@ The wrapper downloads Maven 3.9.16 on first use and checks the archive against A
 
 The installed Temurin JDK was verified by running `java` and `javac`. The original JDK ZIP checksum remains unverified because the archive was deleted after extraction. During tests, Mockito reports a warning about dynamically loading its Java agent on Java 21. The startup test passes with this warning.
 
-Press `Ctrl+C` in the backend terminal to stop the server.
-
 ## Check frontend-backend connectivity
 
-1. Make sure ports `8080` and `5173` are available. Start the backend in one terminal using the commands above. For development, you can also run `.\mvnw.cmd spring-boot:run` from `backend/` with JDK 21 selected.
+1. Make sure ports `8080` and `5173` are available. From the repository root, run `.\run-backend.cmd` in one terminal.
 2. From the repository root in a second terminal, start Vite. Run `npm.cmd ci` from `frontend/` first if you have a fresh checkout.
 
    ```powershell

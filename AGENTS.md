@@ -13,6 +13,13 @@
 3. Implement the approved scope. Phase approval covers installation of dependencies explicitly listed in the plan. Obtain separate approval for any additional dependency. Verify exact dependency versions against official documentation before installation. Obtain approval before modifying system-wide settings, connecting to external services, or staging, committing, pushing, or performing destructive Git operations.
 4. Test and review the result. Report what changed, the actual commands run, their results, any errors, and remaining limitations. Claim success only when verified. Stop at the end of the approved phase.
 
+## Git branches
+
+- `main` contains stable, tested milestones and releases. `dev` contains ongoing development.
+- Larger modules can use optional `feature/*` branches created from `dev`.
+- Merge completed, tested features into `dev` after approval. Merge stable milestones from `dev` into `main` after approval.
+- Obtain explicit approval before pushing, merging, or performing destructive Git operations.
+
 ## Code, security, and tests
 
 - Prefer simple, readable code. Organize React JavaScript and Java 21 Spring Boot by feature. Add shared abstractions, folders, and dependencies when current work needs them. Keep controllers, services, repositories, and API DTOs focused on their responsibilities.

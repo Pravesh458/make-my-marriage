@@ -10,6 +10,7 @@
 *.class
 
 # Local environment values. Safe example files may be tracked.
+/.backend-java-home
 .env
 .env.*
 !.env.example
