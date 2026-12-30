@@ -87,7 +87,7 @@ The installed Temurin JDK was verified by running `java` and `javac`. The origin
    curl.exe -i http://localhost:5173/api/v1/connectivity
    ```
 
-4. Stop Spring Boot with `Ctrl+C` and refresh the browser. It should show **Disconnected from the backend.** Start Spring Boot and refresh again to reconnect. Each check times out after five seconds. Stop Vite with `Ctrl+C` when done.
+4. Stop Spring Boot with `Ctrl+C` and refresh the browser. It should show **Disconnected from the backend.** Start Spring Boot again and click **Retry** to reconnect. Each check times out after 20 seconds. Stop Vite with `Ctrl+C` when done.
 
 The Vite development proxy preserves `/api/v1/connectivity` when forwarding it to Spring Boot. This is a local development check and does not verify production deployment compatibility. The endpoint is temporary and sits outside the approved business API contract.
 

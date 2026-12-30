@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 
 const connectionMessages = {
-  checking: 'Checking backend connection…',
+  checking: 'Checking backend connection… The server may take a moment to wake up.',
   connected: 'Connected to the backend.',
-  disconnected: 'Disconnected from the backend. Check that it is running, then refresh.',
+  disconnected: 'Disconnected from the backend. Try again to check the connection.',
 }
 
 function App() {
   const [connection, setConnection] = useState('checking')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 5000)
+    const timeout = setTimeout(() => controller.abort(), 20000)
     let active = true
 
     async function checkConnection() {
@@ -41,12 +42,22 @@ function App() {
       clearTimeout(timeout)
       controller.abort()
     }
-  }, [])
+  }, [attempt])
+
+  function retryConnection() {
+    setConnection('checking')
+    setAttempt(previous => previous + 1)
+  }
 
   return (
     <main>
       <h1>Make My Marriage</h1>
       <p role="status">{connectionMessages[connection]}</p>
+      {connection !== 'connected' && (
+        <button type="button" disabled={connection === 'checking'} onClick={retryConnection}>
+          Retry
+        </button>
+      )}
     </main>
   )
 }
