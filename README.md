@@ -100,11 +100,11 @@ The Vite development proxy preserves `/api/v1/connectivity` when forwarding it t
 
 **Verified scheduler delivery.** On 30 December 2026, the two scheduled POSTs fired at 09:17:31 and 09:32:31 IST, about 2 minutes 31 seconds after their 09:15 and 09:30 slots. Both returned HTTP 204. No missing, failed, or duplicate runs appeared in the retained records. The temporary schedule and its credentials were removed from the test project, and the probe endpoint and tests were removed from this codebase.
 
-**Still unverified.** Scheduling delay measures how late the platform triggered each request. The retained records did not establish the requests' durations or whether either one started a cold container. Two runs do not establish reminder reliability over time. Database connectivity and real reminder delivery remain untested. Vercel remains the preferred hosting candidate while those checks are pending.
+**Still unverified.** The retained records did not establish either scheduled request's duration or cold-start behavior. Real reminder delivery and database access from a hosted deployment remain untested.
 
 ## Development status and roadmap
 
-The React frontend and Spring Boot 4.2.1 backend run locally and communicate through the Vite development proxy. Spring Boot starts without database credentials, passes its startup and connectivity tests, and builds a runnable JAR. The deployment and scheduler proofs of concept are complete. Neon PostgreSQL integration is the next planned milestone.
+The React frontend and Spring Boot 4.2.1 backend run locally and communicate through the Vite development proxy. The deployment and scheduler proofs of concept are complete. On the disposable Neon `integration-test` branch running PostgreSQL 18.7, the direct and pooled connections succeeded. Flyway applied V1 and V2, all 22 application tables and both views matched the baseline, and the fixture passed and rolled back. A restart confirmed that both migrations were recorded and did not run again.
 
 | Phase | Deliverable |
 | --- | --- |
@@ -114,7 +114,40 @@ The React frontend and Spring Boot 4.2.1 backend run locally and communicate thr
 | 3 · Complete | Select JDK 21, initialize Spring Boot with Maven Wrapper, and verify the startup test, runnable JAR, and HTTP response on port 8080. |
 | 4 · Complete | Verify local connectivity directly, through Vite, and in the browser. |
 | Deployment and scheduling · Complete | Verify combined hosting and two authenticated scheduler deliveries on an isolated Vercel Hobby project. |
-| Next · Planned | Connect Spring Boot to a disposable Neon branch and verify the approved database migration. |
+| Database · Verified on disposable branch | Verify connectivity, V1 and V2, rollback-only fixture checks, and migration history across restarts. |
 | Later · Planned | Implement and test authentication and V1 features in approved increments. |
 
-The database design references `V1__make_my_marriage.sql` and the rollback-only `verify_make_my_marriage.sql`. Obtain and review those approved files before starting database migration work. The OpenAPI YAML is also pending. Development follows the phase and review workflow in [AGENTS.md](AGENTS.md).
+The [Flyway baseline](backend/src/main/resources/db/migration/V1__make_my_marriage.sql) and the [rollback-only fixture](docs/verify_make_my_marriage.sql) are in the repository. The OpenAPI YAML is pending. Development follows the phase and review workflow in [AGENTS.md](AGENTS.md).
+
+## Prepare a disposable Neon database
+
+The default backend and ordinary Maven tests run without Neon. The `neon` profile is opt-in. Starting the backend with that profile enables Flyway and applies any pending migrations.
+
+1. In the Neon Console, choose your existing project and branch. Check the PostgreSQL version shown for its compute or run `SHOW server_version;` in the SQL Editor with the intended branch and database selected. PostgreSQL 18 is the recommended target for a newly provisioned project.
+2. In **Branches**, create a child branch such as `integration-test` from an approved parent. Branches normally copy parent data. Use an empty parent or a schema-only branch to avoid copying private data, then create a fresh database such as `mmm_integration` on that child branch. Confirm the database has no `mmm` schema or previous Flyway history before starting V1.
+3. On the disposable `integration-test` branch only, use the existing `neondb_owner` role for both connections. Flyway uses the direct endpoint and writes its history in `public`. Spring Boot uses the pooled endpoint. Keep `mmm_runtime` disabled for now. Before production deployment, configure and verify a separate least-privilege runtime role. Use Neon's generated-password reset for an existing role with an initialized password. See [Neon role management](https://neon.com/docs/manage/roles).
+
+### Supply credentials in a local PowerShell session
+
+Use JDBC URLs for the same disposable database. Copy only the host from Neon's **Connect** dialog with pooling on for the app and off for Flyway. The examples use `neondb`, the disposable branch database used for verification. Enter the owner password at the masked prompt.
+
+```powershell
+$env:NEON_DB_JDBC_URL = 'jdbc:postgresql://<pooled-host>/neondb'
+$env:NEON_DB_USERNAME = 'neondb_owner'
+$env:NEON_DB_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Disposable Neon branch owner password' -AsSecureString)).Password
+$env:NEON_FLYWAY_JDBC_URL = 'jdbc:postgresql://<direct-host>/neondb'
+$env:NEON_FLYWAY_USERNAME = 'neondb_owner'
+$env:NEON_FLYWAY_PASSWORD = $env:NEON_DB_PASSWORD
+$env:SPRING_PROFILES_ACTIVE = 'neon'
+.\run-backend.cmd
+```
+
+The profile appends certificate and hostname verification, channel binding, and a connection timeout. Supply base URLs without credentials or query parameters. Hibernate targets `mmm` without changing the schema. Hikari reuses up to three app connections and has no minimum idle target. Close this terminal after the test to discard its environment variables.
+
+### Verify the database after approval
+
+Use `SELECT 1` on both connections with the profile's certificate and hostname verification settings. Start the backend with the Neon profile and confirm Flyway records one successful entry each for V1 and V2, with checksums, in `public.flyway_schema_history`. Restart and confirm the history is unchanged. Compare the names of the 22 tables and the `event_attendance` and `expense_totals` views in `mmm` with the baseline.
+
+Run the fixture separately on that database as the owner. Execute the full script in one session and treat any SQL error as a failure. It ends with a rollback, so confirm its synthetic accounts and cleanup jobs do not remain. The fixture checks owner and co-admin constraints, wedding isolation, schedule conflicts, RSVP limits and counts, invitation share history, payment totals, and data retained on wedding deletion. V2 retains immediate foreign-key checks for ordinary writes and lets the whole-wedding deletion transaction defer the affected checks until its cascades finish.
+
+Invitation deactivation and token regeneration update the existing family link row. Once recorded, its original `first_shared_at` stays fixed. Adding events to that family after a share permanently locks those events even while the link is inactive.
