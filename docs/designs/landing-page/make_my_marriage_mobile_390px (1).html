@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make My Marriage — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-burgundy': '#792846',
+        'soft-blush': '#E8B4BC',
+        'warm-ivory': '#FFFBF6',
+        'dark-charcoal': '#292421',
+        'muted-taupe': '#655C56',
+        'sage-green': '#557A68',
+        'primary': '#792846',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5E1131',
+        'primary-container': '#FFECEF',
+        'on-primary-container': '#3F001C',
+        'secondary': '#E8B4BC',
+        'on-secondary': '#301219',
+        'secondary-container': '#FFECEE',
+        'on-secondary-container': '#48262D',
+        'surface': '#FFFBF6',
+        'on-surface': '#292421',
+        'on-surface-muted': '#655C56',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#292421',
+        'surface-subtle': '#F4F0EB',
+        'on-surface-subtle': '#292421',
+        'surface-warm': '#FAF3EB',
+        'on-surface-warm': '#292421',
+        'outline': '#D9C1C5',
+        'outline-subtle': '#E5E2DD',
+        'success': '#557A68',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF4EF',
+        'on-success-container': '#123728',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '112px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[884px] bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- 1. Mobile Navigation -->
+  <header class="sticky top-0 z-30 border-b border-outline-subtle bg-surface">
+    <div class="flex items-center justify-between px-page-margin py-3">
+      <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+          <path d="M16 3C11.5 7.5 8 12.2 8 18.5C8 23.7467 11.5817 28 16 28C20.4183 28 24 23.7467 24 18.5C24 12.2 20.5 7.5 16 3Z" stroke="#792846" stroke-width="1.5"></path>
+          <circle cx="13.5" cy="18.5" r="4" stroke="#792846" stroke-width="1.4"></circle>
+          <circle cx="18.5" cy="18.5" r="4" stroke="#E8B4BC" stroke-width="1.6"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Make My Marriage</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="/login" class="inline-flex min-h-[40px] items-center justify-center rounded px-3 py-2 font-label text-label-md text-on-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          Log in
+        </a>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" onclick="toggleMobileMenu()" class="inline-flex h-10 w-10 items-center justify-center rounded border border-outline-subtle bg-surface-card text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Drawer -->
+    <nav id="mobile-menu" hidden aria-label="Mobile navigation" class="border-t border-outline-subtle bg-surface-card px-page-margin py-4 flex flex-col gap-3">
+      <a href="#features" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-1.5">Features</a>
+      <a href="#how-it-works" onclick="toggleMobileMenu()" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-1.5">How it works</a>
+      <a href="/login" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-1.5">Log in</a>
+      <a href="/register" class="mt-1 inline-flex w-full items-center justify-center rounded bg-primary px-5 py-3 text-on-primary font-label text-label-md">
+        Create your wedding
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Mobile Hero: Prioritize Headline, CTA, and Product Preview -->
+    <section class="px-page-margin pt-8 pb-section-sm flex flex-col gap-8">
+      <div class="flex flex-col items-start gap-4">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Big celebrations. <em class="italic text-primary font-semibold">Little stress.</em>
+        </h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+          Plan your Indian wedding with calm clarity. From Haldi and Mehendi to the reception, organize every function, delegate family tasks, manage guest families and track vendor expenses — all in one place.
+        </p>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="/register" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex w-full items-center justify-center gap-2 rounded bg-primary px-6 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create your wedding</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Mobile Product Preview Card -->
+      <div class="relative">
+        <div class="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 w-full h-full flex justify-center" aria-hidden="true">
+          <svg viewBox="0 0 360 320" fill="none" class="w-full h-full opacity-45">
+            <path d="M24 320V140C24 75 95 35 180 12C265 35 336 75 336 140V320" stroke="#E8B4BC" stroke-width="1.5"></path>
+          </svg>
+        </div>
+
+        <div class="relative z-10 rounded-lg border border-outline-subtle bg-surface-card p-4 shadow-md">
+          <div class="flex items-center justify-between border-b border-outline-subtle pb-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-headline text-title-md">RP</span>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface-card">Rahul &amp; Priya</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Feb 12 – 14, 2027 • Udaipur</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-success-container px-2.5 py-1 text-on-success-container font-label text-label-sm">4 functions</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="rounded border border-outline-subtle bg-surface p-3">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mb-1">Task progress</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">28 / 36</p>
+              <div class="mt-1.5 h-1.5 w-full rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full w-4/5 rounded-full bg-success"></div>
+              </div>
+            </div>
+
+            <div class="rounded border border-outline-subtle bg-surface p-3">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mb-1">Guest families</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">118 families</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">340 guests invited</p>
+            </div>
+          </div>
+
+          <div class="rounded border border-outline-subtle bg-surface p-3 mb-4 flex items-center justify-between">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Vendor expenses</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₹3,40,000 unpaid</p>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">₹15,10,000 paid</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Upcoming functions</p>
+            <div class="flex items-center justify-between rounded border border-outline-subtle bg-surface-card px-3 py-2.5">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Haldi &amp; Mehendi</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Feb 12 • 11:00 AM</p>
+              </div>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 text-on-success-container font-label text-label-sm tabular-nums">92 RSVP</span>
+            </div>
+            <div class="flex items-center justify-between rounded border border-outline-subtle bg-surface-card px-3 py-2.5">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sangeet Night</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Feb 13 • 7:00 PM</p>
+              </div>
+              <span class="rounded-full bg-success-container px-2.5 py-0.5 text-on-success-container font-label text-label-sm tabular-nums">148 RSVP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features Section -->
+    <section id="features" class="border-t border-outline-subtle bg-surface-warm px-page-margin py-section-sm">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance mb-6">
+        Everything your wedding needs, in one place.
+      </h2>
+
+      <div class="grid grid-cols-1 gap-4">
+        <article class="rounded-md bg-surface-card p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Wedding events</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Schedule Haldi, Mehendi, Sangeet, and the ceremony with dates, times, and venues.</p>
+        </article>
+
+        <article class="rounded-md bg-surface-card p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Task management</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Assign tasks to family members with clear deadlines and live status tracking.</p>
+        </article>
+
+        <article class="rounded-md bg-surface-card p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Expense tracker</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Record vendor expenses and track what is paid or unpaid across every function.</p>
+        </article>
+
+        <article class="rounded-md bg-surface-card p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Guest management</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Organize guests by family, manage headcounts, and choose which events each family is invited to.</p>
+        </article>
+
+        <article class="rounded-md bg-surface-card p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_read</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Digital invitations and RSVP</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Share selected event invitations and collect event-wise RSVPs without guest sign-up.</p>
+        </article>
+
+        <article class="rounded-md bg-surface-card p-5 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Photo gallery</h3>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Share curated wedding photo albums organized by function with family and friends.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Product Showcase -->
+    <section class="px-page-margin py-section-sm flex flex-col gap-12">
+      <!-- Showcase 1 -->
+      <div class="flex flex-col gap-5">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance mb-2">
+            One workspace. Every wedding detail.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Assign tasks by function, set clear deadlines, and keep both families aligned.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-outline-subtle bg-surface-card p-4 shadow-sm flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-outline-subtle pb-2.5">
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Family Task Board</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Feb 2027 checklist</p>
+            </div>
+            <span class="rounded-full bg-success-container px-2.5 py-0.5 text-on-success-container font-label text-label-sm tabular-nums">28 of 36 done</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded border border-outline-subtle bg-surface p-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confirm Mehendi floral mandap</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Ananya • Due Feb 2</p>
+            </div>
+            <span class="rounded-full bg-success-container px-2.5 py-0.5 text-on-success-container font-label text-label-sm">Completed</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded border border-outline-subtle bg-surface p-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Finalize Sangeet DJ &amp; sound</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Rohan • Due Feb 6</p>
+            </div>
+            <span class="rounded-full bg-primary-container px-2.5 py-0.5 text-on-primary-container font-label text-label-sm">In progress</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded border border-outline-subtle bg-surface p-3">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Record caterer final payment</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Meera Auntie • Due Feb 11</p>
+            </div>
+            <span class="rounded-full bg-surface-subtle px-2.5 py-0.5 text-on-surface-muted font-label text-label-sm">To do</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase 2 -->
+      <div class="flex flex-col gap-5">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance mb-2">
+            Beautiful invitations. Effortless RSVP.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Share one elegant digital invitation and collect event-wise attendance automatically.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-outline-subtle bg-surface-card p-4 shadow-sm flex flex-col gap-4">
+          <div class="rounded-md border border-outline bg-surface p-5 text-center flex flex-col items-center">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="mb-1.5">
+              <path d="M16 4C12.2 8 9 12.2 9 17.5C9 21.9 12.1 25.5 16 25.5C19.9 25.5 23 21.9 23 17.5C23 12.2 19.8 8 16 4Z" stroke="#792846" stroke-width="1.4"></path>
+              <path d="M16 9V25.5M12 16.5C13.8 18.2 18.2 18.2 20 16.5" stroke="#E8B4BC" stroke-width="1.4" stroke-linecap="round"></path>
+            </svg>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider mb-1">Shubh Vivah</p>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-1">Rahul &amp; Priya</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Feb 12 – 14, 2027 • Udaipur</p>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Event-wise RSVP</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sharma Family (4 guests invited)</span>
+            </div>
+
+            <div class="rsvp-row flex flex-col gap-2 rounded border border-outline-subtle bg-surface px-3 py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mehendi</p>
+                <p class="rsvp-count font-body text-body-sm text-on-surface-muted tabular-nums">3 attending</p>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Mehendi RSVP">
+                <button type="button" onclick="setRsvpState(this, &#39;attending&#39;, &#39;3 attending&#39;)" data-choice="attending" class="rsvp-btn rounded-full bg-success-container px-2 py-1 text-on-success-container font-label text-label-sm text-center">Attending</button>
+                <button type="button" onclick="setRsvpState(this, &#39;maybe&#39;, &#39;Awaiting count&#39;)" data-choice="maybe" class="rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center">Maybe</button>
+                <button type="button" onclick="setRsvpState(this, &#39;decline&#39;, &#39;Not attending&#39;)" data-choice="decline" class="rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center">Decline</button>
+              </div>
+            </div>
+
+            <div class="rsvp-row flex flex-col gap-2 rounded border border-outline-subtle bg-surface px-3 py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sangeet Night</p>
+                <p class="rsvp-count font-body text-body-sm text-on-surface-muted tabular-nums">Awaiting count</p>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Sangeet Night RSVP">
+                <button type="button" onclick="setRsvpState(this, &#39;attending&#39;, &#39;4 attending&#39;)" data-choice="attending" class="rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center">Attending</button>
+                <button type="button" onclick="setRsvpState(this, &#39;maybe&#39;, &#39;Awaiting count&#39;)" data-choice="maybe" class="rsvp-btn rounded-full bg-secondary-container px-2 py-1 text-on-secondary-container font-label text-label-sm text-center">Maybe</button>
+                <button type="button" onclick="setRsvpState(this, &#39;decline&#39;, &#39;Not attending&#39;)" data-choice="decline" class="rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center">Decline</button>
+              </div>
+            </div>
+
+            <div class="rsvp-row flex flex-col gap-2 rounded border border-outline-subtle bg-surface px-3 py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Wedding &amp; Reception</p>
+                <p class="rsvp-count font-body text-body-sm text-on-surface-muted tabular-nums">4 attending</p>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Wedding and Reception RSVP">
+                <button type="button" onclick="setRsvpState(this, &#39;attending&#39;, &#39;4 attending&#39;)" data-choice="attending" class="rsvp-btn rounded-full bg-success-container px-2 py-1 text-on-success-container font-label text-label-sm text-center">Attending</button>
+                <button type="button" onclick="setRsvpState(this, &#39;maybe&#39;, &#39;Awaiting count&#39;)" data-choice="maybe" class="rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center">Maybe</button>
+                <button type="button" onclick="setRsvpState(this, &#39;decline&#39;, &#39;Not attending&#39;)" data-choice="decline" class="rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center">Decline</button>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-1.5 pt-1">
+              <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+              <span>Guests do not need an account to RSVP.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How it works -->
+    <section id="how-it-works" class="border-t border-outline-subtle bg-surface-warm px-page-margin py-section-sm">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface mb-6">
+        How it works
+      </h2>
+
+      <div class="flex flex-col gap-6">
+        <div class="border-t-2 border-primary pt-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 1</span>
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-1">Create your wedding.</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-1">Register, verify your email, and set up your wedding dates, venues, and functions.</p>
+        </div>
+
+        <div class="border-t-2 border-secondary pt-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 2</span>
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-1">Bring your family together.</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-1">Invite parents, siblings, and relatives to share responsibilities, coordinate wedding tasks, and stay updated on wedding plans.</p>
+        </div>
+
+        <div class="border-t-2 border-success pt-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 3</span>
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mt-1">Plan, track and celebrate.</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-1">Send digital invitations, collect event-wise RSVPs, and share photo albums.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA (Subtle blush-tinted background) -->
+    <section class="border-t border-outline-subtle bg-secondary-container px-page-margin py-section-sm text-center flex flex-col items-center gap-5">
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-secondary-container text-balance">
+        Your happily ever after starts with a plan.
+      </h2>
+      <a href="/register" class="inline-flex w-full items-center justify-center rounded bg-primary px-6 py-3.5 text-on-primary shadow-sm font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Create your wedding
+      </a>
+    </section>
+  </main>
+
+  <!-- 7. Compact Footer -->
+  <footer class="border-t border-outline-subtle bg-surface px-page-margin py-6">
+    <div class="flex flex-col gap-4">
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Make My Marriage</span>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href="#features" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Features</a>
+        <a href="#how-it-works" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">How it works</a>
+        <a href="/login" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Log in</a>
+        <a href="#privacy" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      menu.hidden = !menu.hidden;
+    }
+    function setRsvpState(btn, choice, countText) {
+      var row = btn.closest('.rsvp-row');
+      if (!row) return;
+      var count = row.querySelector('.rsvp-count');
+      if (count) count.textContent = countText;
+      var buttons = row.querySelectorAll('.rsvp-btn');
+      buttons.forEach(function(item) {
+        var c = item.getAttribute('data-choice');
+        if (c === choice) {
+          if (c === 'attending') {
+            item.className = 'rsvp-btn rounded-full bg-success-container px-2 py-1 text-on-success-container font-label text-label-sm text-center';
+          } else if (c === 'maybe') {
+            item.className = 'rsvp-btn rounded-full bg-secondary-container px-2 py-1 text-on-secondary-container font-label text-label-sm text-center';
+          } else {
+            item.className = 'rsvp-btn rounded-full bg-primary-container px-2 py-1 text-on-primary-container font-label text-label-sm text-center';
+          }
+        } else {
+          item.className = 'rsvp-btn rounded-full bg-surface-subtle px-2 py-1 text-on-surface-muted font-label text-label-sm text-center';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

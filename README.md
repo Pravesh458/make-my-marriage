@@ -73,7 +73,7 @@ The wrapper downloads Maven 3.9.16 on first use and checks the archive against A
 
 The installed Temurin JDK was verified by running `java` and `javac`. The original JDK ZIP checksum remains unverified because the archive was deleted after extraction. During tests, Mockito reports a warning about dynamically loading its Java agent on Java 21. The startup test passes with this warning.
 
-## Check frontend-backend connectivity
+## Run the landing page locally
 
 1. Make sure ports `8080` and `5173` are available. From the repository root, run `.\run-backend.cmd` in one terminal.
 2. From the repository root in a second terminal, start Vite. Run `npm.cmd ci` from `frontend/` first if you have a fresh checkout.
@@ -83,16 +83,17 @@ The installed Temurin JDK was verified by running `java` and `javac`. The origin
    npm.cmd run dev
    ```
 
-3. Open `http://localhost:5173/`. The page checks the connection and should show **Connected to the backend.** To compare the direct and proxied requests, run the following from another terminal. Both should return HTTP `200` with `{"status":"ok"}`.
+3. Open `http://localhost:5173/` to see the landing page. **Log in** and **Create your wedding** go to the temporary `/login` and `/register` pages. The sample RSVP controls change the preview in the browser. They do not submit a response.
+4. To check the backend directly and through Vite, run the following from another terminal. Both should return HTTP `200` with `{"status":"ok"}`.
 
    ```powershell
    curl.exe -i http://localhost:8080/api/v1/connectivity
    curl.exe -i http://localhost:5173/api/v1/connectivity
    ```
 
-4. Stop Spring Boot with `Ctrl+C` and refresh the browser. It should show **Disconnected from the backend.** Start Spring Boot again and click **Retry** to reconnect. Each check times out after 20 seconds. Stop Vite with `Ctrl+C` when done.
+5. Stop each server with `Ctrl+C` when done. The landing page and its demo can also run with only Vite.
 
-The Vite development proxy preserves `/api/v1/connectivity` when forwarding it to Spring Boot. This is a local development check and does not verify production deployment compatibility. The endpoint is temporary and sits outside the approved business API contract.
+The Vite development proxy preserves `/api/v1/connectivity` when forwarding it to Spring Boot. That temporary endpoint sits outside the approved business API contract. In the combined build, Spring Boot serves the React page directly and forwards `/login` and `/register` to React so those pages can be refreshed.
 
 ## Vercel proof of concept
 
