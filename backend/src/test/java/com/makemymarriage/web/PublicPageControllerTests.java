@@ -1,10 +1,13 @@
 package com.makemymarriage.web;
 
-import org.junit.jupiter.api.Test;
+import com.makemymarriage.auth.SecurityConfiguration;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
+import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -12,6 +15,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(PublicPageController.class)
+@ImportAutoConfiguration(exclude = UserDetailsServiceAutoConfiguration.class)
+@Import(SecurityConfiguration.class)
 class PublicPageControllerTests {
 
 	@Autowired
@@ -23,11 +28,5 @@ class PublicPageControllerTests {
 		mvc.perform(get(path))
 			.andExpect(status().isOk())
 			.andExpect(forwardedUrl("/index.html"));
-	}
-
-	@Test
-	void leavesUnknownApiRoutesAsNotFound() throws Exception {
-		mvc.perform(get("/api/v1/unknown"))
-			.andExpect(status().isNotFound());
 	}
 }

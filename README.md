@@ -42,7 +42,7 @@ make-my-marriage/
   backend/     # Spring Boot and Maven Wrapper scaffold
 ```
 
-Design references: [Product requirements](docs/Make_My_Marriage_PRD_V1_Revised.md), [system architecture](docs/Make_My_Marriage_Architecture_V1_2.md), [database design](docs/Make_My_Marriage_Database_Design_V1_1.md), and [API design](docs/Make_My_Marriage_API_Design_V1.md).
+Design references include the [product requirements](docs/Make_My_Marriage_PRD_V1_Revised.md), [system architecture](docs/Make_My_Marriage_Architecture_V1_2.md), [database design](docs/Make_My_Marriage_Database_Design_V1_1.md), [API design](docs/Make_My_Marriage_API_Design_V1.md), and [OpenAPI V1 contract](docs/Make_My_Marriage_OpenAPI_V1.yaml). The OpenAPI YAML describes the planned V1 API, including routes that are still pending.
 
 ## Run the backend on Windows
 
@@ -69,7 +69,7 @@ cd backend
 java -jar .\target\make-my-marriage-0.0.1-SNAPSHOT.jar
 ```
 
-The wrapper downloads Maven 3.9.16 on first use and checks the archive against Apache's published SHA-512 checksum. The build runs the Spring startup test and packages the JAR in `backend/target/`.
+The wrapper downloads Maven 3.9.16 on first use and checks the archive against Apache's published SHA-512 checksum. The build runs the backend tests, including the startup and security tests, and packages the JAR in `backend/target/`.
 
 The installed Temurin JDK was verified by running `java` and `javac`. The original JDK ZIP checksum remains unverified because the archive was deleted after extraction. During tests, Mockito reports a warning about dynamically loading its Java agent on Java 21. The startup test passes with this warning.
 
@@ -95,9 +95,15 @@ The installed Temurin JDK was verified by running `java` and `javac`. The origin
 
 The Vite development proxy preserves `/api/v1/connectivity` when forwarding it to Spring Boot. That temporary endpoint sits outside the approved business API contract. In the combined build, Spring Boot serves the React page directly and forwards `/login` and `/register` to React so those pages can be refreshed.
 
+## Authentication foundation
+
+Spring Security keeps the frontend pages, static assets, and the connectivity and CSRF endpoints public. Other requests require authentication by default. An unauthenticated API read outside the public routes returns JSON with HTTP `401`, even when the route is unknown. For authenticated requests, an unknown API route returns HTTP `404`. Write requests with missing or invalid CSRF tokens return HTTP `403`.
+
+Public `GET /api/v1/auth/csrf` returns `data.token` and `data.headerName` (`X-CSRF-TOKEN`). Spring sets an HttpOnly CSRF cookie without creating an HTTP session. Future account forms will send the returned token in that header. BCrypt is configured for password hashing. Registration, sign-in, JWT handling, and email services remain pending.
+
 ## Vercel proof of concept
 
-**Verified on the isolated Hobby project.** Vercel built the combined Docker image. The build bundles React's static files into the Spring Boot JAR, and the Java 21 container serves both via HTTPS with `PORT=8080`. The page and its assets loaded, the screen displayed **Connected to the backend**, and the same-host `GET /api/v1/connectivity` returned HTTP 200 with `{"status":"ok"}`. An unknown API route returned HTTP 404. Browser testing also verified that the connectivity check times out after 20 seconds and that Retry is disabled while a request is pending.
+**Verified on the isolated Hobby project.** Vercel built the combined Docker image. The build bundles React's static files into the Spring Boot JAR, and the Java 21 container serves both via HTTPS with `PORT=8080`. The page and its assets loaded, the screen displayed **Connected to the backend**, and the same-host `GET /api/v1/connectivity` returned HTTP 200 with `{"status":"ok"}`. Before Spring Security was added, an unknown API route returned HTTP 404. Browser testing also verified that the connectivity check times out after 20 seconds and that Retry is disabled while a request is pending.
 
 **Verified scheduler delivery.** On 30 December 2026, the two scheduled POSTs fired at 09:17:31 and 09:32:31 IST, about 2 minutes 31 seconds after their 09:15 and 09:30 slots. Both returned HTTP 204. No missing, failed, or duplicate runs appeared in the retained records. The temporary schedule and its credentials were removed from the test project, and the probe endpoint and tests were removed from this codebase.
 
@@ -116,9 +122,10 @@ The React frontend and Spring Boot 4.2.1 backend run locally and communicate thr
 | 4 · Complete | Verify local connectivity directly, through Vite, and in the browser. |
 | Deployment and scheduling · Complete | Verify combined hosting and two authenticated scheduler deliveries on an isolated Vercel Hobby project. |
 | Database · Verified on disposable branch | Verify connectivity, V1 and V2, rollback-only fixture checks, and migration history across restarts. |
-| Later · Planned | Implement and test authentication and V1 features in approved increments. |
+| Authentication foundation · Complete | Configure Spring Security, public routes and default protection, CSRF, BCrypt, and JSON security errors. Verify them with automated tests. |
+| Later · Planned | Implement and test account flows and other V1 features in approved increments. |
 
-The [Flyway baseline](backend/src/main/resources/db/migration/V1__make_my_marriage.sql) and the [rollback-only fixture](docs/verify_make_my_marriage.sql) are in the repository. The OpenAPI YAML is pending. Development follows the phase and review workflow in [AGENTS.md](AGENTS.md).
+The [Flyway baseline](backend/src/main/resources/db/migration/V1__make_my_marriage.sql) and the [rollback-only fixture](docs/verify_make_my_marriage.sql) are in the repository. Development follows the phase and review workflow in [AGENTS.md](AGENTS.md).
 
 ## Prepare a disposable Neon database
 
