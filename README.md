@@ -83,7 +83,7 @@ The installed Temurin JDK was verified by running `java` and `javac`. The origin
    npm.cmd run dev
    ```
 
-3. Open `http://localhost:5173/` to see the landing page. **Log in** and **Create your wedding** go to the temporary `/login` and `/register` pages. The sample RSVP controls change the preview in the browser. They do not submit a response.
+3. Open `http://localhost:5173/` to see the landing page. **Create your wedding** opens the registration form at `/register`. The form validates input locally, and account creation is pending. **Log in** still opens the temporary `/login` page. The sample RSVP controls change the preview in the browser. They do not submit a response.
 4. To check the backend directly and through Vite, run the following from another terminal. Both should return HTTP `200` with `{"status":"ok"}`.
 
    ```powershell
