@@ -2,20 +2,27 @@ import { useState } from 'react'
 
 export default function PasswordField({
   id, label, placeholder, value, onChange, onBlur, error, hint, inputClass,
+  autoComplete = 'new-password', labelAction,
 }) {
   const [visible, setVisible] = useState(false)
   const visibleHint = hint !== error ? hint : undefined
   const descriptionIds = [visibleHint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ')
+  const fieldLabel = <label htmlFor={id} className="text-label-md">{label}</label>
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-label-md">{label}</label>
+      {labelAction ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {fieldLabel}
+          {labelAction}
+        </div>
+      ) : fieldLabel}
       <div className="relative">
         <input
           id={id}
           name={id}
           type={visible ? 'text' : 'password'}
-          autoComplete="new-password"
+          autoComplete={autoComplete}
           autoCapitalize="none"
           spellCheck={false}
           required

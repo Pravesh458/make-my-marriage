@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import PasswordField from './PasswordField.jsx'
+import AccountBrandLink from '../auth/AccountBrandLink.jsx'
+import PasswordField from '../auth/PasswordField.jsx'
 import { getRegistrationErrors, passwordHint } from './registrationValidation.js'
 
 const initialValues = { fullName: '', email: '', password: '', confirmPassword: '' }
@@ -26,14 +27,7 @@ function RegistrationBrand() {
         <path d="M304 858H349M371 858H416" stroke="currentColor" strokeOpacity=".19" />
         <circle cx="360" cy="858" r="4" stroke="currentColor" strokeOpacity=".19" />
       </svg>
-      <Link to="/" className="relative inline-flex min-h-7 items-center gap-3 rounded-control focus-visible:outline-blush lg:gap-4">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className="size-6 shrink-0 lg:size-8">
-          <path d="M16 3C11.5 7.5 8 12.2 8 18.5C8 23.7467 11.5817 28 16 28C20.4183 28 24 23.7467 24 18.5C24 12.2 20.5 7.5 16 3Z" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="13.5" cy="18.5" r="4" stroke="currentColor" strokeWidth="1.4" />
-          <circle cx="18.5" cy="18.5" r="4" stroke="var(--color-blush)" strokeWidth="1.6" />
-        </svg>
-        <span className="font-display text-title-md lg:text-title-lg">Make My Marriage</span>
-      </Link>
+      <AccountBrandLink />
       <div className="hidden lg:absolute lg:inset-x-12 lg:top-[46%] lg:block">
         <p className="font-display text-headline">Big celebrations.<em className="block text-blush">Little stress.</em></p>
         <p className="mt-5 text-body-lg">Every little detail, beautifully organized.</p>

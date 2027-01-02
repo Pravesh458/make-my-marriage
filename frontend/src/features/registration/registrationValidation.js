@@ -1,9 +1,10 @@
+import { getEmailError } from '../auth/emailValidation.js'
+
 export const passwordHint = 'Use at least 8 characters with a letter and a number.'
 
 export function getRegistrationErrors({ fullName, email, password, confirmPassword }) {
   const errors = {}
   const name = fullName.trim()
-  const address = email.trim()
 
   if (!name) {
     errors.fullName = 'Enter your full name.'
@@ -11,11 +12,8 @@ export function getRegistrationErrors({ fullName, email, password, confirmPasswo
     errors.fullName = 'Use 100 characters or fewer for your full name.'
   }
 
-  if (!address) {
-    errors.email = 'Enter your email address.'
-  } else if ([...address].length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
-    errors.email = 'Enter a valid email address.'
-  }
+  const emailError = getEmailError(email)
+  if (emailError) errors.email = emailError
 
   if (!password) {
     errors.password = 'Create a password.'
